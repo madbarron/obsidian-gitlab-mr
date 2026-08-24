@@ -28,6 +28,13 @@ export default class GitLabMrPlugin extends Plugin {
 	/** Free-text settings fire per keystroke; coalesce the persist + rerender + refetch. */
 	private queueApplySettings = debounce(() => void this.applySettings(), 600, false);
 
+	/**
+	 * Opening or focusing a note should pick up merge requests that went stale while it was
+	 * away. Focus and leaf-change can fire together, so coalesce them; the refetch itself only
+	 * touches references past their TTL.
+	 */
+	private queueRevalidate = debounce(() => this.store.revalidate(), 200, false);
+
 	async onload(): Promise<void> {
 		await this.loadSettings();
 		this.store = new MrStore(this);
@@ -49,6 +56,12 @@ export default class GitLabMrPlugin extends Plugin {
 
 		// Chips render immediately with the persisted identity; this refreshes it behind them.
 		this.app.workspace.onLayoutReady(() => void this.refreshIdentity());
+
+		// Revalidate visible chips against the cache when a note is opened or regains focus.
+		this.registerEvent(
+			this.app.workspace.on("active-leaf-change", () => this.queueRevalidate()),
+		);
+		this.registerDomEvent(window, "focus", () => this.queueRevalidate());
 	}
 
 	onunload(): void {

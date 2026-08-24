@@ -71,6 +71,23 @@ export class MrStore {
 		this.notifyAll();
 	}
 
+	/**
+	 * Refetch only the references currently on screen whose cached data has gone stale, keeping
+	 * current data visible. Scoped to subscribed refs — a chip subscribes while mounted and
+	 * unsubscribes on destroy, so this never touches the ever-growing set of every ref ever
+	 * seen. Unlike `refreshAll`, it respects the TTL: it is what opening or focusing a note
+	 * calls to pick up changes without hammering GitLab on every window switch.
+	 */
+	revalidate(): void {
+		for (const key of this.listeners.keys()) {
+			if (this.pending.has(key)) continue;
+			const ref = this.knownRefs.get(key);
+			if (!ref) continue;
+			const entry = this.entries.get(key);
+			if (!entry || this.isStale(entry)) this.enqueue(ref);
+		}
+	}
+
 	/** Repaint every chip without refetching — used when identity resolves. */
 	repaint(): void {
 		this.notifyAll();
