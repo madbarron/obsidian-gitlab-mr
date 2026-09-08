@@ -31,10 +31,10 @@ export class GitLabApiError extends Error {
 }
 
 /**
- * GitLab's default complexity budget is easily blown by a wide alias fan-out, so keep
- * batches modest — a note with 30 links becomes 3 requests instead of 30.
+ * GitLab has a small GraphQL complexity budget of 250. Batch requests so
+ * that we stay within that limit.
  */
-export const MAX_BATCH_SIZE = 10;
+export const MAX_BATCH_SIZE = 4;
 
 interface GraphQLEnvelope<T> {
 	data?: T | null;
