@@ -13,7 +13,7 @@
 	--gl-green-hover: #24663b;
 
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.35em;
 	max-width: 100%;
 	padding: 0.05em 0.4em;
@@ -38,7 +38,7 @@
 
 .gl-mr-chip .gl-mr-main {
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.35em;
 	min-width: 0;
 	color: var(--text-normal);
@@ -126,6 +126,7 @@
 .gl-mr-pipeline {
 	display: inline-flex;
 	align-items: center;
+	align-self: center;
 	flex: 0 0 auto;
 	text-decoration: none !important;
 	line-height: 1;
@@ -188,14 +189,14 @@
 /* Reviewers */
 .gl-mr-reviewers {
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.3em;
 	flex: 0 0 auto;
 }
 
 .gl-mr-reviewer {
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.1em;
 }
 
